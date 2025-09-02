@@ -125,7 +125,7 @@ class RelevanceOutput(BaseModel):
     is_relevant: bool
 
 guardrail_agent = Agent(
-    model="gpt-4.1-mini",
+    model="gpt-5",
     name="Relevance Guardrail",
     instructions=(
         "Determine if the user's message is highly unrelated to a normal customer service "
@@ -280,7 +280,7 @@ cancellation_agent = Agent[AirlineAgentContext](
 
 faq_agent = Agent[AirlineAgentContext](
     name="FAQ Agent",
-    model="gpt-4.1",
+    model="gpt-5",
     handoff_description="A helpful agent that can answer questions about the airline.",
     instructions=f"""{RECOMMENDED_PROMPT_PREFIX}
     You are an FAQ agent. If you are speaking to a customer, you probably were transferred to from the triage agent.
@@ -294,7 +294,7 @@ faq_agent = Agent[AirlineAgentContext](
 
 triage_agent = Agent[AirlineAgentContext](
     name="Triage Agent",
-    model="gpt-4.1",
+    model="gpt-5",
     handoff_description="A triage agent that can delegate a customer's request to the appropriate agent.",
     instructions=(
         f"{RECOMMENDED_PROMPT_PREFIX} "
